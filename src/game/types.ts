@@ -12,7 +12,8 @@ export interface GameState {
   difficulty: Difficulty;
   board: number[];
   initialBoard: number[];
-  solution: number[]; // c[i] taps applied during generation
+  c: number[]; // scramble taps applied during generation
+  solution: number[]; // winning taps required to solve: (k - c[i]) % k
   playerTaps: number[]; // t[i] taps made by player
   moves: number;
   par: number;

@@ -1,10 +1,11 @@
-import { Difficulty, GameMode, GameState, MAX_HINTS, TOTAL_CELLS } from './types';
+import { Difficulty, GameMode, GameState, TOTAL_CELLS } from './types';
 import { createRng, randomInt, shuffle } from './rng';
 import { applyTap, calculatePar, isBoardSolved } from './board';
 
 export interface GeneratedPuzzle {
   board: number[];
   initialBoard: number[];
+  c: number[];
   solution: number[];
   par: number;
 }
@@ -18,6 +19,7 @@ const DIFFICULTY_CELL_COUNTS: Record<Difficulty, [number, number]> = {
 /**
  * Generates a guaranteed solvable puzzle starting from an all-lit board.
  * Applies c[i] taps to m chosen cells.
+ * Solution taps to solve are: (k - c[i]) % k.
  * Rejects and regenerates if the resulting board is already solved.
  */
 export function generatePuzzle(
@@ -34,7 +36,7 @@ export function generatePuzzle(
   while (true) {
     // Start with all cells lit (value = k - 1)
     let board = new Array(TOTAL_CELLS).fill(k - 1);
-    const solution = new Array(TOTAL_CELLS).fill(0);
+    const c = new Array(TOTAL_CELLS).fill(0);
 
     const m = randomInt(rng, minCells, maxCells);
     const shuffled = shuffle(rng, allIndices);
@@ -43,7 +45,7 @@ export function generatePuzzle(
     for (const cellIndex of chosenCells) {
       // Pick c[i] in 1..k-1
       const taps = randomInt(rng, 1, k - 1);
-      solution[cellIndex] = taps;
+      c[cellIndex] = taps;
 
       for (let t = 0; t < taps; t++) {
         board = applyTap(board, cellIndex, k);
@@ -52,10 +54,13 @@ export function generatePuzzle(
 
     // Reject and regenerate if the result is already solved
     if (!isBoardSolved(board, k)) {
-      const par = calculatePar(solution, k);
+      const par = calculatePar(c, k);
+      const solution = c.map((ci) => (k - (ci % k)) % k);
+
       return {
         board: [...board],
         initialBoard: [...board],
+        c: [...c],
         solution: [...solution],
         par,
       };
@@ -82,6 +87,7 @@ export function createInitialGameState(
     difficulty,
     board: puzzle.board,
     initialBoard: puzzle.initialBoard,
+    c: puzzle.c,
     solution: puzzle.solution,
     playerTaps: new Array(TOTAL_CELLS).fill(0),
     moves: 0,

@@ -63,7 +63,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return state;
       }
 
-      const hintIndex = findNextHintCell(state.solution, state.playerTaps, state.k);
+      const hintIndex = findNextHintCell(state.c, state.playerTaps, state.k);
       if (hintIndex === null) {
         return state;
       }

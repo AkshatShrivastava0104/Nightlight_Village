@@ -1,6 +1,5 @@
 import { applyTap, applyTaps, calculateNeededTaps, calculatePar, getAffectedIndices, isBoardSolved } from '../src/game/board';
 import { generatePuzzle } from '../src/game/generator';
-import { createRng } from '../src/game/rng';
 import { calculateStars } from '../src/game/stars';
 import { diffDays, updateStreak } from '../src/game/streak';
 import { getDailySeed, getDayNumber } from '../src/game/daily';
@@ -68,11 +67,11 @@ describe('Phase 1 Pure Game Logic', () => {
         const puzzle = generatePuzzle(k, 'medium', `invariant-${k}`);
 
         // Initial state is not solved, so need has non-zero entries
-        const initialNeed = calculateNeededTaps(puzzle.solution, new Array(25).fill(0), k);
+        const initialNeed = calculateNeededTaps(puzzle.c, new Array(25).fill(0), k);
         expect(initialNeed.some((n) => n > 0)).toBe(true);
 
-        // Apply solution
-        const endNeed = calculateNeededTaps(puzzle.solution, puzzle.solution, k);
+        // Apply solution taps
+        const endNeed = calculateNeededTaps(puzzle.c, puzzle.solution, k);
         expect(endNeed.every((n) => n === 0)).toBe(true);
 
         const endBoard = applyTaps(puzzle.board, puzzle.solution, k);

@@ -64,18 +64,18 @@ export function isBoardSolved(board: readonly number[], k: number): boolean {
 /**
  * Calculates needed taps for each cell:
  * need[i] = (K - ((c[i] + t[i]) % K)) % K
- * where c[i] is the puzzle solution tap count, and t[i] is player taps.
+ * where c[i] is the scramble tap count, and t[i] is player taps.
  */
 export function calculateNeededTaps(
-  solution: readonly number[],
+  c: readonly number[],
   playerTaps: readonly number[],
   k: number
 ): number[] {
   const need = new Array(TOTAL_CELLS);
   for (let i = 0; i < TOTAL_CELLS; i++) {
-    const c = solution[i] || 0;
-    const t = playerTaps[i] || 0;
-    need[i] = (k - ((c + t) % k)) % k;
+    const ci = c[i] || 0;
+    const ti = playerTaps[i] || 0;
+    need[i] = (k - ((ci + ti) % k)) % k;
   }
   return need;
 }
@@ -83,11 +83,11 @@ export function calculateNeededTaps(
 /**
  * Par is the sum of need[i] at the start (when t[i] = 0).
  */
-export function calculatePar(solution: readonly number[], k: number): number {
+export function calculatePar(c: readonly number[], k: number): number {
   let par = 0;
   for (let i = 0; i < TOTAL_CELLS; i++) {
-    const c = solution[i] || 0;
-    par += (k - (c % k)) % k;
+    const ci = c[i] || 0;
+    par += (k - (ci % k)) % k;
   }
   return par;
 }
@@ -97,11 +97,11 @@ export function calculatePar(solution: readonly number[], k: number): number {
  * Returns null if the board is solved.
  */
 export function findNextHintCell(
-  solution: readonly number[],
+  c: readonly number[],
   playerTaps: readonly number[],
   k: number
 ): number | null {
-  const need = calculateNeededTaps(solution, playerTaps, k);
+  const need = calculateNeededTaps(c, playerTaps, k);
   for (let i = 0; i < need.length; i++) {
     if (need[i] > 0) {
       return i;
