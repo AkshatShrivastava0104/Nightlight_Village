@@ -44,7 +44,7 @@ export default function DailyScreen() {
   );
 
   const [emotion, setEmotion] = useState<OwlEmotion>('happy');
-  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Load streak and previous daily completion
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function DailyScreen() {
 
   return (
     <View style={styles.container}>
-      <Image source={BG_IMAGE} style={StyleSheet.absoluteFillObject} contentFit="cover" />
+      <Image source={BG_IMAGE} style={StyleSheet.absoluteFill} contentFit="cover" />
 
       <SafeAreaView style={styles.safeArea}>
         {/* Header Bar */}

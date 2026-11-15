@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Pressable, Text, ViewStyle } from 'react-native';
+import { StyleSheet, Pressable, Text, ViewStyle, StyleProp } from 'react-native';
 import { Image } from 'expo-image';
 import { Colors } from '../theme/colors';
 import { Layout } from '../theme/layout';
@@ -10,7 +10,7 @@ interface IconButtonProps {
   badge?: number | string;
   onPress: () => void;
   disabled?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 export const IconButton: React.FC<IconButtonProps> = ({

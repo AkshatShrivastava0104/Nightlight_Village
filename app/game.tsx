@@ -30,7 +30,7 @@ export default function GameScreen() {
   );
 
   const [emotion, setEmotion] = useState<OwlEmotion>('happy');
-  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Reset idle timer on user activity
   const resetIdleTimer = () => {
@@ -96,7 +96,7 @@ export default function GameScreen() {
 
   return (
     <View style={styles.container}>
-      <Image source={BG_IMAGE} style={StyleSheet.absoluteFillObject} contentFit="cover" />
+      <Image source={BG_IMAGE} style={StyleSheet.absoluteFill} contentFit="cover" />
 
       <SafeAreaView style={styles.safeArea}>
         {/* Header Bar */}

@@ -22,7 +22,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Image source={BG_IMAGE} style={StyleSheet.absoluteFillObject} contentFit="cover" />
+      <Image source={BG_IMAGE} style={StyleSheet.absoluteFill} contentFit="cover" />
 
       <SafeAreaView style={styles.safeArea}>
         {/* Top bar with Settings */}
