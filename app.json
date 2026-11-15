@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Nightlight Village",
+    "slug": "nightlight-village",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/app_icon.png",
+    "scheme": "nightlightvillage",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#15173F"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/app_icon.png",
+        "backgroundColor": "#15173F"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/app_icon.png"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
